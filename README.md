@@ -4,7 +4,7 @@ Sintaxis y Semántica de los Lenguajes de Programación — UTN FRM 2026
 
 ---
 
-## 📋 Descripción
+##  Descripción
 
 Implementación de un analizador léxico-sintáctico e intérprete básico para una porción reducida del lenguaje JavaScript, definida por la gramática del **Tema 39568_19**.
 
@@ -16,7 +16,7 @@ El analizador realiza las siguientes tareas:
 
 ---
 
-## 📐 Gramática (Tema 39568_19)
+##  Gramática (Tema 39568_19)
 
 ```
 Program          ::= { SimpleStatement }
@@ -24,7 +24,7 @@ SimpleStatement  ::= SwitchStatement | AssignmentStatement | OutputStatement
 SwitchStatement  ::= "switch" "(" Identifier ")" "{" { CaseSection } [ DefaultSection ] "}"
 CaseSection      ::= "case" Constant ":" { SimpleStatement }
 DefaultSection   ::= "default" ":" { SimpleStatement }
-AssignmentStatement ::= Identifier "=" Constant ";"
+AssignmentStatement ::= Identifier "=cd" Constant ";"
 OutputStatement  ::= "output" "(" TextLiteral ")" ";"
 Constant         ::= Number | TextLiteral
 TextLiteral      ::= "\"" { any character except "\"" } "\""
@@ -36,7 +36,7 @@ digit            ::= "0" | ... | "9"
 
 ---
 
-## 🚀 Instalación y ejecución
+##  Instalación y ejecución
 
 ### Requisitos previos
 - [Node.js](https://nodejs.org/) v16 o superior
@@ -63,7 +63,7 @@ node index.js ejemplo_error_sintactico.txt
 
 ---
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```
 ssl-antlr-analizador/
@@ -85,7 +85,7 @@ ssl-antlr-analizador/
 
 ---
 
-## 📝 Ejemplos de entrada y salida
+##  Ejemplos de entrada y salida
 
 ### Ejemplo válido 1 (`input.txt`)
 ```js
@@ -99,10 +99,10 @@ switch(x) {
 ```
 **Salida esperada:**
 ```
-✓ Análisis léxico completado sin errores.
-✓ Árbol sintáctico generado.
+  Análisis léxico completado sin errores.
+  Árbol sintáctico generado.
 → output: Dos
-✓ Ejecución completada.
+  Ejecución completada.
 ```
 
 ### Ejemplo con error léxico (`ejemplo_error_lexico.txt`)
@@ -112,7 +112,7 @@ output("Valor: " @ x);
 ```
 **Salida esperada:**
 ```
-✗ ERRORES LÉXICOS:
+  ERRORES LÉXICOS:
   Línea 2, Col 18: Carácter inesperado '@'
 ```
 
@@ -126,12 +126,12 @@ switch(x) {
 ```
 **Salida esperada:**
 ```
-✗ ERRORES SINTÁCTICOS:
+  ERRORES SINTÁCTICOS:
   Línea 2, Col 1: Se esperaba 'SEMI' pero se encontró 'switch' (SWITCH)
 ```
 
 ---
 
-## 👤 Autor
+##  Autor
 
 Repositorio: [https://github.com/Adru-R/ssl-antlr-analizador](https://github.com/Adru-R/ssl-antlr-analizador)

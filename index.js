@@ -20,7 +20,7 @@ let source;
 try {
   source = fs.readFileSync(inputFile, 'utf8');
 } catch {
-  console.error(`\n✗ No se encontró el archivo de entrada: "${inputFile}"`);
+  console.error(`\n No se encontró el archivo de entrada: "${inputFile}"`);
   console.error('  Uso: node index.js [archivo]');
   process.exit(1);
 }
@@ -31,12 +31,12 @@ console.log(`  Archivo de entrada: ${inputFile}`);
 console.log('═'.repeat(60));
 
 // ── 1. Código fuente ──────────────────────────────────────────────────────────
-console.log('\n📄 CÓDIGO FUENTE:');
+console.log('\n CÓDIGO FUENTE:');
 console.log('─'.repeat(40));
 console.log(source);
 
 // ── 2. Análisis Léxico ────────────────────────────────────────────────────────
-console.log('\n🔍 ANÁLISIS LÉXICO:');
+console.log('\n ANÁLISIS LÉXICO:');
 console.log('─'.repeat(40));
 
 const lexer  = new Lexer(source);
@@ -70,13 +70,13 @@ if (lexer.errors.length > 0) {
   for (const e of lexer.errors) {
     console.error(`  Línea ${e.line}, Col ${e.col}: ${e.message}`);
   }
-  console.log('\n✗ El análisis se interrumpe por errores léxicos.');
+  console.log('\n El análisis se interrumpe por errores léxicos.');
   process.exit(1);
 }
-console.log('\n✓ Análisis léxico completado sin errores.');
+console.log('\n Análisis léxico completado sin errores.');
 
 // ── 3. Análisis Sintáctico ────────────────────────────────────────────────────
-console.log('\n🌳 ANÁLISIS SINTÁCTICO:');
+console.log('\n ANÁLISIS SINTÁCTICO:');
 console.log('─'.repeat(40));
 
 const parser = new Parser(tokens);
@@ -87,16 +87,16 @@ if (parser.errors.length > 0) {
   for (const e of parser.errors) {
     console.error(`  Línea ${e.line}, Col ${e.col}: ${e.message}`);
   }
-  console.log('\n✗ El análisis se interrumpe por errores sintácticos.');
+  console.log('\n El análisis se interrumpe por errores sintácticos.');
   process.exit(1);
 }
 
 console.log('\n  Árbol de Análisis Sintáctico Concreto:\n');
 printTree(ast);
-console.log('\n✓ Análisis sintáctico completado sin errores.');
+console.log('\n Análisis sintáctico completado sin errores.');
 
 // ── 4. Interpretación / Ejecución ─────────────────────────────────────────────
-console.log('\n⚙️  INTERPRETACIÓN (ejecución):');
+console.log('\n  INTERPRETACIÓN (ejecución):');
 console.log('─'.repeat(40));
 
 const interpreter = new Interpreter();
@@ -112,5 +112,5 @@ if (interpreter.memory.size === 0) {
   }
 }
 
-console.log('\n✓ Ejecución completada.');
+console.log('\n Ejecución completada.');
 console.log('═'.repeat(60));
