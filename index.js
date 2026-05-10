@@ -66,7 +66,7 @@ for (const tok of tokens) {
 
 // Errores léxicos
 if (lexer.errors.length > 0) {
-  console.log('\n✗ ERRORES LÉXICOS:');
+  console.log('\n ERRORES LÉXICOS:');
   for (const e of lexer.errors) {
     console.error(`  Línea ${e.line}, Col ${e.col}: ${e.message}`);
   }
@@ -83,7 +83,7 @@ const parser = new Parser(tokens);
 const ast    = parser.parse();
 
 if (parser.errors.length > 0) {
-  console.error('\n✗ ERRORES SINTÁCTICOS:');
+  console.error('\n ERRORES SINTÁCTICOS:');
   for (const e of parser.errors) {
     console.error(`  Línea ${e.line}, Col ${e.col}: ${e.message}`);
   }

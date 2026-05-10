@@ -134,4 +134,4 @@ switch(x) {
 
 ##  Autor
 
-Repositorio: [https://github.com/Adru-R/ssl-antlr-analizador](https://github.com/Adru-R/ssl-antlr-analizador)
+Repositorio: [https://github.com/Adru-R/Analizador-SSL-MiniJS.git](https://github.com/Adru-R/Analizador-SSL-MiniJS.git)
