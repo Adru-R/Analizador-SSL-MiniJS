@@ -1,0 +1,52 @@
+GRAMÁTICA ASIGNADA — TEMA 39568_19
+Tarea: Construcción de un Analizador con ANTLR4 y JavaScript
+Asignatura: Sintaxis y Semántica de los Lenguajes de Programación — UTN FRM 2026
+================================================================
+
+Gramática en notación ECMAScript (especificada por la cátedra):
+
+Program          ::= { SimpleStatement }
+SimpleStatement  ::= SwitchStatement | AssignmentStatement | OutputStatement
+SwitchStatement  ::= "switch" "(" Identifier ")" "{" { CaseSection } [ DefaultSection ] "}"
+CaseSection      ::= "case" Constant ":" { SimpleStatement }
+DefaultSection   ::= "default" ":" { SimpleStatement }
+AssignmentStatement ::= Identifier "=" Constant ";"
+OutputStatement  ::= "output" "(" TextLiteral ")" ";"
+Constant         ::= Number | TextLiteral
+TextLiteral      ::= "\"" { any character except "\"" } "\""
+Identifier       ::= letter { letter | digit | "_" }
+Number           ::= digit { digit }
+letter           ::= "a" | ... | "z" | "A" | ... | "Z"
+digit            ::= "0" | ... | "9"
+
+================================================================
+Gramática equivalente en notación ANTLR4 (archivo JSSwitch.g4):
+
+grammar JSSwitch;
+
+prog             : simpleStatement+ EOF ;
+simpleStatement  : switchStatement | assignmentStatement | outputStatement ;
+switchStatement  : SWITCH LPAREN Identifier RPAREN LBRACE caseSection* defaultSection? RBRACE ;
+caseSection      : CASE constant COLON simpleStatement+ ;
+defaultSection   : DEFAULT COLON simpleStatement+ ;
+assignmentStatement : Identifier ASSIGN constant SEMI ;
+outputStatement  : OUTPUT LPAREN textLiteral RPAREN SEMI ;
+constant         : Number | textLiteral ;
+textLiteral      : StringLiteral ;
+
+SWITCH           : 'switch' ;
+CASE             : 'case' ;
+DEFAULT          : 'default' ;
+OUTPUT           : 'output' ;
+LPAREN           : '(' ;
+RPAREN           : ')' ;
+LBRACE           : '{' ;
+RBRACE           : '}' ;
+COLON            : ':' ;
+SEMI             : ';' ;
+ASSIGN           : '=' ;
+StringLiteral    : '"' (~'"')* '"' ;
+Number           : [0-9]+ ;
+Identifier       : [a-zA-Z][a-zA-Z0-9_]* ;
+WS               : [ \t\r\n]+ -> skip ;
+COMMENT          : '//' ~[\r\n]* -> skip ;

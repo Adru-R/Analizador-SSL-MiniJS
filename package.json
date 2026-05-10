@@ -1,0 +1,16 @@
+{
+  "name": "ssl-antlr-analizador",
+  "version": "1.0.0",
+  "description": "Analizador sintáctico con ANTLR4 y JavaScript — Tema 39568_19",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "generate": "java -jar antlr-4.13.2-complete.jar -Dlanguage=JavaScript -visitor -listener -o generated src/JSSwitch.g4"
+  },
+  "dependencies": {
+    "antlr4": "^4.13.2"
+  },
+  "author": "",
+  "license": "ISC"
+}

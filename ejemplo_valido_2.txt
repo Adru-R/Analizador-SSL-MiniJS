@@ -1,0 +1,13 @@
+nivel = 1;
+output("Inicio del programa");
+switch(nivel) {
+  case 1:
+    nombre = "basico";
+    output("Nivel basico activado");
+  case 2:
+    nombre = "avanzado";
+    output("Nivel avanzado activado");
+  default:
+    output("Nivel desconocido");
+}
+output("Fin del programa");
