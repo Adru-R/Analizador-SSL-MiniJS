@@ -45,8 +45,8 @@ digit            ::= "0" | ... | "9"
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/Adru-R/ssl-antlr-analizador.git
-cd ssl-antlr-analizador
+git clone [https://github.com/Adru-R/Analizador-SSL-MiniJS.git]
+cd Analizador-SSL-MiniJS
 
 # 2. Instalar dependencias
 npm install
